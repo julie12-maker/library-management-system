@@ -231,3 +231,21 @@ body {
   border-radius: 8px;
   background: var(--card);
 }
+
+.simple-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.simple-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
