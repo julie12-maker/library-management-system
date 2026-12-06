@@ -33,6 +33,7 @@ model User {
   createdAt      DateTime        @default(now())
   borrowRequests BorrowRequest[]
   bookings       Booking[]
+  reviews        Review[]
 }
 
 model Genre {
@@ -52,6 +53,7 @@ model Book {
   genreId         Int
   genre           Genre           @relation(fields: [genreId], references: [id])
   borrowRequests  BorrowRequest[]
+  reviews         Review[]
 }
 
 model BorrowRequest {
@@ -84,4 +86,17 @@ model Booking {
   createdAt DateTime      @default(now())
   user      User          @relation(fields: [userId], references: [id])
   space     Space         @relation(fields: [spaceId], references: [id])
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  bookId    Int
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
 }

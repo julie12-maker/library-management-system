@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useReadingList } from '../context/ReadingListContext.jsx';
+import Reviews from '../components/Reviews.jsx';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -69,6 +70,10 @@ export default function BookDetail() {
             {inList ? 'Remove from reading list' : 'Add to reading list'}
           </button>
         </article>
+      )}
+
+      {book && !loading && !error && (
+        <Reviews bookId={book.id} />
       )}
     </main>
   );
