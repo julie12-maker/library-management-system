@@ -1,31 +1,137 @@
 # Library Management System
 
-A NestJS + Prisma + PostgreSQL backend for a library's book catalog.
+A full-stack web application for browsing a library catalog, managing a reading list, and booking study spaces. Librarians get admin tools to manage books and spaces.
 
-## Setup
+## Live Demo
 
-1. `cd api`
-2. `npm install`
-3. Copy `.env.example` to `.env` and set `DATABASE_URL` to your PostgreSQL connection string (for example from Neon or Supabase).
-4. `npx prisma migrate dev`
-5. `npx prisma db seed`
-6. `npm run start:dev`
+| Part | URL |
+|---|---|
+| Client (Vercel) | https://library-management-system-julie-9fc6.vercel.app |
+| API (Render) | https://library-management-system-7n9t.onrender.com |
 
-## Schema Decisions
+> The API runs on Render's free plan, so the first request after a period of inactivity can take about a minute while the service wakes up.
 
-### Why Book references Genre instead of embedding it
+**Demo accounts**
 
-`Book` stores a `genreId` foreign key that points to a row in the `Genre` table, rather than copying the genre's name and slug into every book.
+| Role | Email | Password |
+|---|---|---|
+| Librarian | `patron@test.com` | `[add the password you use]` |
+| Patron | register a new account on the site | |
 
-- **One source of truth.** Each genre's details live in exactly one row. If "Fiction" is renamed, we update one row and every book reflects the change. With embedded copies we would have to edit every book, and any one we missed would leave the data inconsistent.
-- **No duplication.** Hundreds of books can share a genre without repeating its name and slug hundreds of times.
-- **Data integrity.** The database enforces the foreign key, so a book cannot point to a genre that does not exist.
-- **Easy queries.** Prisma's `@relation` lets us fetch a genre with all its books, or a book with its genre, in a single typed query, and filter books by `genreId` (for example `GET /books?genreId=2`).
-- **Fits the database.** PostgreSQL is relational: related data lives in separate tables joined by keys. Embedding is the document-database (MongoDB) style and is not how relational data is normally modeled.
+## Features
 
-### Other decisions
+- Browse the catalog with search and genre filtering
+- Register and log in (JWT authentication)
+- Add books to a reading list and submit it, which updates available copies
+- Book study spaces by time slot, with overlapping bookings rejected
+- Librarian-only pages to manage books and spaces, blocked for regular users
+- Deep links such as `/books/6` work on refresh
 
-- **`Role` enum (`PATRON`, `LIBRARIAN`).** Limits a user's role to two valid values, so typos like "Libarian" are rejected by the database. New users default to `PATRON`.
-- **Unique fields.** `Book.isbn`, `User.email`, `Genre.name` and `Genre.slug` are `@unique` to prevent duplicates.
-- **`totalCopies` and `availableCopies`.** Track how many copies the library owns versus how many can currently be borrowed.
-- **Seed script.** `api/prisma/seed.ts` uses `upsert`, so it can be run repeatedly without creating duplicates.
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Client | React, Vite, `[TypeScript / JavaScript]` |
+| API | NestJS (Node 22) |
+| ORM | Prisma |
+| Database | PostgreSQL on Neon (pooled connection) |
+| Auth | JWT |
+| Hosting | Vercel (client), Render (API), Neon (database) |
+
+## Project Structure
+
+```
+library-management-system/
+├── api/      NestJS API, Prisma schema and migrations
+├── client/   React + Vite front end
+└── docs      README.md, DEPLOYMENT.md, CONTRIBUTIONS.md
+```
+
+## Getting Started Locally
+
+### Prerequisites
+
+- Node.js 22
+- A PostgreSQL database (a free Neon project works)
+
+### 1. Clone
+
+```bash
+git clone https://github.com/julie12-maker/library-management-system.git
+cd library-management-system
+```
+
+### 2. Run the API
+
+```bash
+cd api
+npm install
+cp .env.example .env     # then fill in the values below
+npx prisma migrate deploy
+npm run seed             # [if you have a seed script]
+npm run start:dev
+```
+
+`api/.env`:
+
+```
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DB?sslmode=require
+JWT_SECRET=a-long-random-string
+JWT_EXPIRES_IN=1d
+CLIENT_URL=http://localhost:5173
+```
+
+### 3. Run the client
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+`client/.env`:
+
+```
+VITE_API_URL=http://localhost:3000
+```
+
+Open http://localhost:5173.
+
+## Environment Variables
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `DATABASE_URL` | API | Postgres connection string |
+| `JWT_SECRET` | API | Secret used to sign tokens |
+| `JWT_EXPIRES_IN` | API | Token lifetime, e.g. `1d` |
+| `CLIENT_URL` | API | Allowed CORS origin(s), comma-separated |
+| `NODE_VERSION` | Render | Set to `22` |
+| `VITE_API_URL` | Client | Base URL of the API, no trailing slash |
+
+Never commit real `.env` files.
+
+## API Overview
+
+| Method | Route | Description |
+|---|---|---|
+| GET | `/genres` | List genres |
+| GET | `/books?limit=&page=&search=` | Paginated catalog |
+| GET | `/books/:id` | Single book |
+| POST | `/auth/register`, `/auth/login` | `[confirm route names]` |
+| | reading list and space booking routes | `[list your routes]` |
+
+## Testing
+
+```bash
+cd api
+npm test            # unit tests
+npm run test:e2e    # end-to-end tests (30s timeout for the remote database)
+```
+
+## Deployment
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for the full steps and problems resolved.
+
+## Team
+
+See [CONTRIBUTIONS.md](./CONTRIBUTIONS.md).
