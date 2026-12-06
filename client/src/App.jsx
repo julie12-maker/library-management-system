@@ -11,6 +11,7 @@ import ReadingListPage from './pages/ReadingListPage.jsx';
 import AdminRoute from './components/AdminRoute.jsx';
 import AdminBorrowRequests from './pages/admin/AdminBorrowRequests.jsx';
 import AdminBookings from './pages/admin/AdminBookings.jsx';
+import AdminBooks from './pages/admin/AdminBooks.jsx';
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/admin/borrow-requests" element={<AdminRoute><AdminBorrowRequests /></AdminRoute>} />
         <Route path="/admin/bookings" element={<AdminRoute><AdminBookings /></AdminRoute>} />
+        <Route path="/admin/books" element={<AdminRoute><AdminBooks /></AdminRoute>} />
         <Route
           path="/reading-list"
           element={

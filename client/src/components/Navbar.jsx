@@ -23,6 +23,7 @@ export default function Navbar() {
           <>
             <Link to="/admin/borrow-requests">Admin: Requests</Link>
             <Link to="/admin/bookings">Admin: Bookings</Link>
+            <Link to="/admin/books">Admin: Books</Link>
           </>
         )}
         <Link to="/reading-list" className="nav-count">Reading list: {list.length}</Link>
