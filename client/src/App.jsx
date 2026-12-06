@@ -8,6 +8,9 @@ import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import SpaceBookingPage from './pages/SpaceBookingPage.jsx';
 import ReadingListPage from './pages/ReadingListPage.jsx';
+import AdminRoute from './components/AdminRoute.jsx';
+import AdminBorrowRequests from './pages/admin/AdminBorrowRequests.jsx';
+import AdminBookings from './pages/admin/AdminBookings.jsx';
 
 export default function App() {
   return (
@@ -18,6 +21,8 @@ export default function App() {
         <Route path="/books/:id" element={<BookDetail />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/admin/borrow-requests" element={<AdminRoute><AdminBorrowRequests /></AdminRoute>} />
+        <Route path="/admin/bookings" element={<AdminRoute><AdminBookings /></AdminRoute>} />
         <Route
           path="/reading-list"
           element={

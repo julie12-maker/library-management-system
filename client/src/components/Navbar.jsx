@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useReadingList } from '../context/ReadingListContext.jsx';
-import { clearToken, getToken } from '../auth.js';
+import { clearToken, getRole, getToken } from '../auth.js';
 
 export default function Navbar() {
   const { list, dispatch } = useReadingList();
@@ -19,6 +19,12 @@ export default function Navbar() {
 
       <div className="nav-links">
         <Link to="/book-space">Book a space</Link>
+        {getRole() === "LIBRARIAN" && (
+          <>
+            <Link to="/admin/borrow-requests">Admin: Requests</Link>
+            <Link to="/admin/bookings">Admin: Bookings</Link>
+          </>
+        )}
         <Link to="/reading-list" className="nav-count">Reading list: {list.length}</Link>
         {list.length > 0 && (
           <button
