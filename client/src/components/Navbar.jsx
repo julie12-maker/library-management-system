@@ -19,7 +19,7 @@ export default function Navbar() {
 
       <div className="nav-links">
         <Link to="/book-space">Book a space</Link>
-        <span className="nav-count">Reading list: {list.length}</span>
+        <Link to="/reading-list" className="nav-count">Reading list: {list.length}</Link>
         {list.length > 0 && (
           <button
             type="button"
