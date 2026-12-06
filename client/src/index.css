@@ -249,3 +249,12 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+
+.reviews {
+  margin-top: 24px;
+}
+
+.stars {
+  color: #f5b301;
+  letter-spacing: 2px;
+}
